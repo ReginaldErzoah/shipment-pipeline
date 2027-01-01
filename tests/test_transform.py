@@ -2,7 +2,7 @@ from datetime import datetime
 from shipment_pipeline.transform import transform_shipments
 
 
-def test_tansform_shipment():
+def test_tansform_shipments():
 
     shipments = [
         {
