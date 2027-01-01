@@ -7,6 +7,8 @@ from shipment_pipeline.load import load_shipments
 
 def test_load_shipments(tmp_path: Path) -> None:
 
+    file_path = tmp_path/"processed_shipments.csv"
+
     shipments = [
         {
         "shipment_id": "SHP001",
@@ -36,4 +38,20 @@ def test_load_shipments(tmp_path: Path) -> None:
         "carrier":"NorthStar Logistics",
         "payment_status": "Unpaid"
         }]
+
+    load_shipments(shipments,file_path)
+
+    loaded_shipment = []
+
+    with file_path.open("r",encoding="utf-8",newline="") as file:
+        reader = csv.DictReader(file)
+
+        for record in reader:
+            loaded_shipment.append(record)
+
+    assert len(loaded_shipment) == 2
+    assert loaded_shipment[0]["dispatch_date"] == "2026-10-05"
+    assert loaded_shipment[1]["delivery_date"] == ""
+    assert loaded_shipment[1]["carrier"] == "NorthStar Logistics"
+
 
