@@ -35,10 +35,16 @@ def test_tansform_shipment():
     transformed_shipments = transform_shipments(shipments)
 
     assert len(transformed_shipments) == 2
+
+    assert shipments[0]["customer_name"] == "  Ama Mensah  "
+
     assert transformed_shipments[0]["customer_name"] == "Ama Mensah"
+
     assert isinstance(transformed_shipments[0]["package_weight_kg"], float)
     assert isinstance(transformed_shipments[0]["shipping_cost_ghs"], float)
     assert transformed_shipments[0]["package_weight_kg"] == 5.50
     assert transformed_shipments[0]["shipping_cost_ghs"] == 65.00
+
+    assert isinstance(transformed_shipments[0]["delivery_date"],datetime)
     assert isinstance(transformed_shipments[1]["dispatch_date"],datetime)
     assert transformed_shipments[1]["delivery_date"] == ""
