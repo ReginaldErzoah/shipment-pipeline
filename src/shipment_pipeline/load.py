@@ -2,6 +2,7 @@ import csv
 from pathlib import Path
 
 
+
 def load_shipments(shipments: list[dict[str, str | float]], file_path:Path):
 
     fieldnames = [
@@ -18,3 +19,9 @@ def load_shipments(shipments: list[dict[str, str | float]], file_path:Path):
             "carrier",
             "payment_status",
         ]
+
+    with file_path.open("w",encoding="utf-8",newline="") as file:
+        writer = csv.DictWriter(file,fieldnames=fieldnames)
+
+        writer.writeheader()
+        writer.writerows(shipments)
