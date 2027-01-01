@@ -71,7 +71,13 @@ def validate_shipments(shipments: list[dict[str,str]]) -> tuple[list[dict[str,st
             invalid_shipments.append(shipment)
             continue
 
+        if shipment["delivery_status"] == "Delivered" and not shipment["delivery_date"].strip():
+            invalid_shipments.append(shipment)
+            continue
 
+        if shipment["delivery_status"] == "In Transit" and shipment["delivery_date"].strip():
+            invalid_shipments.append(shipment)
+            continue
 
         valid_shipments.append(shipment)
 
