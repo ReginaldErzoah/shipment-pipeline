@@ -39,3 +39,4 @@ def test_validate():
 
     assert valid_shipments[0]["shipment_id"] == "SHP001"
     assert invalid_shipments[0]["shipment_id"] == "SHP0002"
+    assert invalid_shipments[0]["delivery_status"] == "Arrived"
