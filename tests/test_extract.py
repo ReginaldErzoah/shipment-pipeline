@@ -106,4 +106,18 @@ def test_extract_empty(tmp_path: Path):
     assert empty == []
 
 
+def test_extract_complete_empty(tmp_path:Path):
+
+    file_path = tmp_path/"complete_empty.csv"
+
+    with file_path.open("w",encoding="utf-8",newline=""):
+        pass
+
+    empty_file = extract_shipments(file_path)
+
+    assert empty_file == []
+
+
+
+
 
