@@ -1,5 +1,6 @@
 import csv
 from pathlib import Path
+import pytest
 
 from shipment_pipeline.extract import extract_shipments
 
@@ -118,6 +119,12 @@ def test_extract_complete_empty(tmp_path:Path):
     assert empty_file == []
 
 
+def test_extract_missing(tmp_path:Path):
+
+    file_path = tmp_path/"missing.csv"
+
+    with pytest.raises(FileNotFoundError):
+        extract_shipments(file_path)
 
 
 
