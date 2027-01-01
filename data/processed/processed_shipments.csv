@@ -1,0 +1,34 @@
+shipment_id,order_id,customer_name,origin_city,destination_city,dispatch_date,delivery_date,package_weight_kg,shipping_cost_ghs,delivery_status,carrier,payment_status
+SHP0001,ORD03001,Daniel Quaye,Kumasi,Accra,2026-11-05,,6.41,68.09,In Transit,SwiftHaul Ghana,Refunded
+SHP0002,ORD03002,Nana Agyeman,Accra,Kumasi,2026-10-12,,6.67,66.08,In Transit,NorthStar Logistics,Refunded
+SHP0005,ORD03005,Daniel Quaye,Accra,Bolgatanga,2026-12-08,2026-12-12,2.39,31.91,Delivered,MetroFreight,Unpaid
+SHP0009,ORD03009,Adwoa Sarpong,Accra,Cape Coast,2026-10-05,,11.35,72.46,Pending,MetroFreight,Unpaid
+SHP0011,ORD03011,Kofi Tetteh,Tema,Sunyani,2026-11-16,,27.93,161.07,In Transit,SwiftHaul Ghana,Paid
+SHP0012,ORD03012,Kwame Osei,Kumasi,Takoradi,2026-12-20,,22.22,160.2,In Transit,Coast2Coast,Refunded
+SHP0017,ORD03017,Nana Agyeman,Accra,Cape Coast,2026-12-12,2026-12-13,20.55,185.94,Delivered,NorthStar Logistics,Unpaid
+SHP0020,ORD03020,Ama Mensah,Tema,Takoradi,2026-10-01,2026-10-07,17.74,116.11,Delivered,MetroFreight,Paid
+SHP0023,ORD03023,Kojo Asare,Kumasi,Accra,2026-11-21,,22.46,130.11,Pending,NorthStar Logistics,Refunded
+SHP0024,ORD03024,Kwame Osei,Tamale,Ho,2026-10-24,,13.06,128.16,Pending,Coast2Coast,Paid
+SHP0029,ORD03029,Adwoa Sarpong,Tamale,Kumasi,2026-12-16,2026-12-22,24.16,170.62,Delivered,NorthStar Logistics,Paid
+SHP0036,ORD03036,Efua Arthur,Cape Coast,Accra,2026-10-01,,21.64,177.42,Pending,NorthStar Logistics,Refunded
+SHP0048,ORD03048,Adwoa Sarpong,Sunyani,Tema,2026-10-01,,8.18,70.63,Pending,MetroFreight,Refunded
+SHP0050,ORD03050,Kojo Asare,Cape Coast,Tema,2026-12-19,,2.8,42.6,Pending,MetroFreight,Unpaid
+SHP0051,ORD03051,Kwame Osei,Takoradi,Tamale,2026-10-04,2026-10-06,27.55,217.76,Delivered,Coast2Coast,Refunded
+SHP0056,ORD03056,Nana Agyeman,Cape Coast,Bolgatanga,2026-10-10,,6.72,58.4,Pending,SwiftHaul Ghana,Unpaid
+SHP0057,ORD03057,Akosua Addo,Tamale,Cape Coast,2026-11-19,,19.84,113.01,In Transit,MetroFreight,Refunded
+SHP0059,ORD03059,Akosua Addo,Ho,Accra,2026-11-15,,21.15,194.4,Pending,NorthStar Logistics,Refunded
+SHP0064,ORD03064,Kwame Osei,Takoradi,Kumasi,2026-10-06,2026-10-08,5.74,44.36,Delivered,NorthStar Logistics,Unpaid
+SHP0065,ORD03065,Yaw Boateng,Ho,Kumasi,2026-12-12,,13.13,92.23,In Transit,NorthStar Logistics,Paid
+SHP0068,ORD03068,Akosua Addo,Bolgatanga,Sunyani,2026-11-17,2026-11-22,18.2,100.94,Delivered,Coast2Coast,Paid
+SHP0069,ORD03069,Daniel Quaye,Sunyani,Koforidua,2026-11-28,,12.31,114.04,In Transit,MetroFreight,Refunded
+SHP0072,ORD03072,Efua Arthur,Takoradi,Sunyani,2026-11-03,,7.97,75.25,Pending,SwiftHaul Ghana,Unpaid
+SHP0074,ORD03074,Daniel Quaye,Accra,Tamale,2026-11-07,,11.44,82.01,In Transit,MetroFreight,Refunded
+SHP0075,ORD03076,Nana Agyeman,Cape Coast,Koforidua,2026-10-30,2026-11-05,5.55,45.96,Delivered,NorthStar Logistics,Unpaid
+SHP0078,ORD03078,Ama Mensah,Koforidua,Tamale,2026-11-08,2026-11-14,15.05,104.3,Delivered,MetroFreight,Unpaid
+SHP0081,ORD03081,Adwoa Sarpong,Tamale,Koforidua,2026-10-11,,3.49,45.71,In Transit,NorthStar Logistics,Refunded
+SHP0083,ORD03083,Abena Owusu,Takoradi,Koforidua,2026-10-11,,6.87,65.98,In Transit,SwiftHaul Ghana,Refunded
+SHP0084,ORD03084,Kofi Tetteh,Ho,Bolgatanga,2026-11-07,2026-11-09,8.21,65.39,Delivered,SwiftHaul Ghana,Unpaid
+SHP0093,ORD03093,Kofi Tetteh,Accra,Cape Coast,2026-12-06,,17.51,136.07,Pending,SwiftHaul Ghana,Unpaid
+SHP0094,ORD03094,Kwame Osei,Cape Coast,Tema,2026-10-17,,12.38,112.61,Pending,SwiftHaul Ghana,Unpaid
+SHP0095,ORD03095,Kwame Osei,Tamale,Koforidua,2026-12-10,2026-12-15,11.54,81.6,Delivered,Coast2Coast,Paid
+SHP0098,ORD03098,Efua Arthur,Sunyani,Koforidua,2026-12-04,,23.01,150.83,Pending,Coast2Coast,Unpaid
