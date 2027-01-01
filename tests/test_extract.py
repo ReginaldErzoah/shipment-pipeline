@@ -51,7 +51,7 @@ def test_extract_shipments(tmp_path: Path):
                         "package_weight_kg":"12.75",
                         "shipping_cost_ghs":"130.00",
                         "delivery_status":"In Transit",
-                        "carrier":"NorthStar Logistics",
+                         
                         "payment_status":"Unpaid"})
 
         writer.writerow({"shipment_id": "SHP0003",
