@@ -1,7 +1,7 @@
 from datetime import datetime 
 
 
-def validate_shipments(shipments: list[dict[str,str]]) -> list[dict[str,str]]:
+def validate_shipments(shipments: list[dict[str,str]]) -> tuple[list[dict[str,str]],list[dict[str,str]]]:
 
     valid_shipments = []
     invalid_shipments = []
@@ -13,7 +13,6 @@ def validate_shipments(shipments: list[dict[str,str]]) -> list[dict[str,str]]:
         "origin_city",
         "destination_city",
         "dispatch_date",
-        "delivery_date",
         "package_weight_kg",
         "shipping_cost_ghs",
         "delivery_status",
@@ -46,3 +45,35 @@ def validate_shipments(shipments: list[dict[str,str]]) -> list[dict[str,str]]:
             invalid_shipments.append(shipment)
             continue
 
+        try:
+            dispatch_date = datetime.strptime(shipment["dispatch_date"],"%Y-%m-%d")
+        except ValueError:
+            invalid_shipments.append(shipment)
+            continue
+
+        if shipment["delivery_date"].strip():
+    
+            try:
+                delivery_date = datetime.strptime(shipment["delivery_date"],"%Y-%m-%d")
+            except ValueError:
+                invalid_shipments.append(shipment)
+                continue
+
+            if delivery_date < dispatch_date:
+                invalid_shipments.append(shipment)
+                continue
+
+        if shipment["delivery_status"] not in ["Delivered", "In Transit", "Pending", "Cancelled"]:
+            invalid_shipments.append(shipment)
+            continue
+
+        if shipment["payment_status"] not in ["Paid", "Unpaid", "Refunded"]:
+            invalid_shipments.append(shipment)
+            continue
+
+
+
+        valid_shipments.append(shipment)
+
+
+    return valid_shipments,invalid_shipments
