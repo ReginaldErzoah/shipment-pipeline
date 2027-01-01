@@ -16,6 +16,7 @@ def test_tansform_shipments():
         "package_weight_kg": "5.50",
         "shipping_cost_ghs": "65.00",
         "delivery_status": "Delivered",
+        "carrier":"SwiftHaul Ghana",
         "payment_status": "Paid"
         },
         {
@@ -29,6 +30,7 @@ def test_tansform_shipments():
         "package_weight_kg": "12.75",
         "shipping_cost_ghs": "130.00",
         "delivery_status": "In Transit",
+        "carrier":"NorthStar Logistics",
         "payment_status": "Unpaid"
         }]
 
