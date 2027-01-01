@@ -53,5 +53,6 @@ def test_load_shipments(tmp_path: Path) -> None:
     assert loaded_shipment[0]["dispatch_date"] == "2026-10-05"
     assert loaded_shipment[1]["delivery_date"] == ""
     assert loaded_shipment[1]["carrier"] == "NorthStar Logistics"
+    assert set(loaded_shipment[0].keys()) == set(shipments[0].keys())
 
 
