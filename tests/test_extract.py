@@ -75,3 +75,35 @@ def test_extract_shipments(tmp_path: Path):
     assert isinstance(shipments[0],dict)
     assert set(shipments[0].keys()) == set(fieldnames)
     assert shipments[1]["delivery_date"] == ""
+
+
+def test_extract_empty(tmp_path: Path):
+
+    file_path = tmp_path/"empty.csv"
+
+    fieldnames = [
+            "shipment_id",
+            "order_id",
+            "customer_name",
+            "origin_city",
+            "destination_city",
+            "dispatch_date",
+            "delivery_date",
+            "package_weight_kg",
+            "shipping_cost_ghs",
+            "delivery_status",
+            "carrier",
+            "payment_status",
+        ]
+
+    with file_path.open("w",encoding="utf-8",newline="") as file:
+        writer = csv.DictWriter(file,fieldnames=fieldnames)
+
+        writer.writeheader()
+
+    empty = extract_shipments(file_path)
+
+    assert empty == []
+
+
+
