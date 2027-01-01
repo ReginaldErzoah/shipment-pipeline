@@ -125,6 +125,3 @@ def test_extract_missing(tmp_path:Path):
 
     with pytest.raises(FileNotFoundError):
         extract_shipments(file_path)
-
-
-
