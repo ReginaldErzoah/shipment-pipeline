@@ -1,9 +1,9 @@
 import csv
 from pathlib import Path
+from datetime import datetime
 
 
-
-def load_shipments(shipments: list[dict[str, str | float]], file_path:Path):
+def load_shipments(shipments: list[dict[str, str | float | datetime]], file_path:Path) -> None:
 
     fieldnames = [
             "shipment_id",
