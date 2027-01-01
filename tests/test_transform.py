@@ -1,3 +1,4 @@
+from datetime import datetime
 from shipment_pipeline.transform import transform_shipments
 
 
@@ -29,19 +30,6 @@ def test_tansform_shipment():
         "shipping_cost_ghs": "130.00",
         "delivery_status": "In Transit",
         "payment_status": "Unpaid"
-        },
-        {
-        "shipment_id": "SHP003",
-        "order_id": "ORD003",
-        "customer_name": " Abena Owusu ",
-        "origin_city": " Kumasi ",
-        "destination_city": " Takoradi ",
-        "dispatch_date": "2026-10-10",
-        "delivery_date": "2026-10-13",
-        "package_weight_kg": "3.20",
-        "shipping_cost_ghs": "48.50",
-        "delivery_status": "Delivered",
-        "payment_status": "Paid"
         }]
 
     transformed_shipments = transform_shipments(shipments)
@@ -50,3 +38,5 @@ def test_tansform_shipment():
     assert transformed_shipments[0]["customer_name"] == "Ama Mensah"
     assert transformed_shipments[0]["package_weight_kg"] == 5.50
     assert transformed_shipments[0]["shipping_cost_ghs"] == 65.00
+    assert isinstance(transformed_shipments[1]["dispatch_date"],datetime)
+    assert transformed_shipments[1] == ""
