@@ -74,3 +74,4 @@ def test_extract_shipments(tmp_path: Path):
     assert shipments[2]["carrier"] == "MetroFreight"
     assert isinstance(shipments[0],dict)
     assert set(shipments[0].keys()) == set(fieldnames)
+    assert shipments[1]["delivery_date"] == ""
