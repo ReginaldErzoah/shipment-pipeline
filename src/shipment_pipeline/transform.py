@@ -16,6 +16,7 @@ def transform_shipments(shipments: list[dict[str,str]]) -> list[dict[str,str | f
                 "package_weight_kg":float(shipment["package_weight_kg"].strip()),
                 "shipping_cost_ghs":float(shipment["shipping_cost_ghs"].strip()),
                 "delivery_status":shipment["delivery_status"].strip(),
+                "carrier": shipment["carrier"].strip(),
                 "payment_status":shipment["payment_status"].strip(),
                 }
 
