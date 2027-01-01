@@ -4,7 +4,7 @@ from pathlib import Path
 from shipment_pipeline.extract import extract_shipments
 
 
-def test_extract_shipments(tmp_path: Path) -> list[dict[str, str]]:
+def test_extract_shipments(tmp_path: Path):
 
     file_path = tmp_path / "shipments.csv"
 
@@ -53,3 +53,24 @@ def test_extract_shipments(tmp_path: Path) -> list[dict[str, str]]:
                         "carrier":"NorthStar Logistics",
                         "payment_status":"Unpaid"})
 
+        writer.writerow({"shipment_id": "SHP0003",
+                                "order_id":"ORD03003",
+                                "customer_name":"Abena Owusu",
+                                "origin_city":"Kumasi",
+                                "destination_city":"Takoradi",
+                                "dispatch_date":"2026-10-10",
+                                "delivery_date":"2026-10-13",
+                                "package_weight_kg":"3.20",
+                                "shipping_cost_ghs":"48.50",
+                                "delivery_status":"Delivered",
+                                "carrier":"MetroFreight",
+                                "payment_status":"Paid"})
+
+    shipments = extract_shipments(file_path)
+
+    assert len(shipments) == 3
+    assert shipments[0]["shipment_id"] == "SHP0001"
+    assert shipments[1]["customer_name"] == "Kwame Osei"
+    assert shipments[2]["carrier"] == "MetroFreight"
+    assert isinstance(shipments[0],dict)
+    assert set(shipments[0].keys()) == set(fieldnames)
