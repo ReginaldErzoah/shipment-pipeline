@@ -10,6 +10,18 @@ def main():
 
     project_root = Path(__file__).resolve().parents[2]
 
-    raw_date = project_root/"data"/"raw"/"ghana_logistics_shipments.csv"
+    raw_data = project_root/"data"/"raw"/"ghana_logistics_shipments.csv"
 
     processed_data = project_root/"data"/"processed"/"processed_shipments.csv"
+
+    extracted_shipments = extract_shipments(raw_data)
+
+    valid_shipments,invalid_shipments = validate_shipments(extracted_shipments)
+
+    transformed_shipments = transform_shipments(valid_shipments)
+
+    load_shipments(transformed_shipments,processed_data)
+
+
+if __name__ == "__main__":
+    main()
